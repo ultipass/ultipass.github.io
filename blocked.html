@@ -31,6 +31,10 @@ button{width:100%;background:var(--ink);color:var(--paper);border:0;border-radiu
 .small{font-size:12px;color:var(--muted);margin:16px 0 0}footer{border-top:1px solid var(--ink);padding:20px 0 30px;font-size:11px;color:var(--muted)}footer a{color:inherit}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media(max-width:760px){main{grid-template-columns:1fr;gap:30px;padding:34px 0}form{padding:20px}}
+#done[hidden],form[hidden]{display:none}
+#done{background:#fffdf3;border:2px solid var(--ink);border-radius:14px;box-shadow:8px 9px 0 var(--ink);padding:48px 28px;align-self:start;text-align:center}
+#done h2{font-size:34px;letter-spacing:-.04em;line-height:1.1;margin:0 0 22px}#done h2:focus{outline:none}
+#done button{width:auto;background:none;color:var(--ink);box-shadow:none;padding:6px;font-weight:normal;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -59,6 +63,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 <p class="small">We'll use your email only to contact you about Ultipass. To have it deleted, write to hello@ultipass.ai.</p>
 <p class="small" id="msg" role="status"></p>
 </form>
+<div id="done" hidden><h2 tabindex="-1">Thanks, we got it.</h2><button type="button" id="again">Report another site</button></div>
 </main>
 <footer>Ultipass is pre-launch. No access, insurance or coverage is offered through this page. Access always depends on each site's approval. <a href="/">About Ultipass</a></footer>
 </div>
@@ -73,8 +78,11 @@ d.set('entry.594955979',f.email.value);
 d.set('entry.2133137529',f.spot.value);
 btn.disabled=true;m.textContent='Sending...';
 fetch('https://docs.google.com/forms/d/e/1FAIpQLSeuRO3xEdrOvVrB4gntmlOdMGynRV1Xrs1rG_x3KS0Jg6gYqA/formResponse',{method:'POST',mode:'no-cors',body:d})
-.then(function(){f.reset();btn.disabled=false;m.textContent='Thanks, we got it.';if(window.gtag)gtag('event','blocked_site_submit')})
+.then(function(){f.reset();btn.disabled=false;m.textContent='';var done=document.getElementById('done');f.hidden=true;done.hidden=false;done.querySelector('h2').focus({preventScroll:true});done.scrollIntoView({block:'nearest'});if(window.gtag)gtag('event','blocked_site_submit')})
 .catch(function(){btn.disabled=false;m.textContent='That did not send. Please try again, or write to hello@ultipass.ai.'});
+});
+document.getElementById('again').addEventListener('click',function(){
+document.getElementById('done').hidden=true;var f=document.getElementById('f');f.hidden=false;f.site.focus();
 });
 </script>
 </body>
